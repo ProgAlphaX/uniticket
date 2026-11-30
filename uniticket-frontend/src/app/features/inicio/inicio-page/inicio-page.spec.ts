@@ -35,10 +35,10 @@ describe('InicioPage', () => {
       Number(c.querySelector('.valor')!.textContent),
     ]);
 
-  it('el estudiante ve sus 5 contadores y el aviso de la solicitud observada', () => {
+  it('el estudiante ve sus 6 contadores y el aviso de la solicitud observada', () => {
     const el = crear(ESTUDIANTE);
     expect(valores(el)).toEqual([
-      ['Pendientes', 1], ['En proceso', 0], ['Observadas', 1], ['Procede', 0], ['No procede', 0],
+      ['Pendientes', 1], ['En proceso', 0], ['Observadas', 1], ['Procede', 0], ['No procede', 0], ['Anuladas', 0],
     ]);
     expect(el.textContent).toContain('Una solicitud espera tu respuesta');
     expect(el.querySelector('ut-bar-chart')).toBeNull();
@@ -47,7 +47,7 @@ describe('InicioPage', () => {
   it('el administrador ve los contadores globales, los usuarios activos y el gráfico', () => {
     const el = crear(ADMIN);
     expect(valores(el)).toEqual([
-      ['Pendientes', 2], ['En proceso', 0], ['Observadas', 1], ['Procede', 1], ['No procede', 0], ['Usuarios activos', 2],
+      ['Pendientes', 2], ['En proceso', 0], ['Observadas', 1], ['Procede', 1], ['No procede', 0], ['Anuladas', 0], ['Usuarios activos', 2],
     ]);
     expect(el.querySelector('ut-bar-chart')).not.toBeNull();
     expect(el.textContent).toContain('Por atender');

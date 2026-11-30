@@ -74,7 +74,7 @@ export class InicioPage {
   });
 
   protected readonly conteo = computed(() => {
-    const conteo = { PENDIENTE: 0, EN_PROCESO: 0, OBSERVADO: 0, PROCEDE: 0, NO_PROCEDE: 0 } as Record<EstadoTicket, number>;
+    const conteo = { PENDIENTE: 0, EN_PROCESO: 0, OBSERVADO: 0, PROCEDE: 0, NO_PROCEDE: 0, ANULADO: 0 } as Record<EstadoTicket, number>;
     this.visibles().forEach(t => conteo[t.sEstado]++);
     return conteo;
   });

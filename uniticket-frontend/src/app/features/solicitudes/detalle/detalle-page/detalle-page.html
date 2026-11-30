@@ -33,11 +33,14 @@
       <section class="ut-card">
         <header class="box-h">
           <h3><mat-icon fontSet="material-symbols-rounded">forum</mat-icon>Seguimiento</h3>
-          <small>{{ t.seguimiento.length }} eventos</small>
+          <small>{{ t.seguimiento.length }} {{ t.seguimiento.length === 1 ? 'evento' : 'eventos' }}</small>
         </header>
         <ut-seguimiento [eventos]="t.seguimiento" [idUsuarioActual]="idUsuario()">
           @if (!esAdmin() && t.sEstado === 'OBSERVADO') {
             <ut-respuesta-form [ticket]="t" [observaciones]="observaciones()" (enviado)="actualizar($event)" />
+          }
+          @if (!esAdmin() && puedeApelar()) {
+            <ut-apelacion-form [ticket]="t" (enviado)="actualizar($event)" />
           }
         </ut-seguimiento>
       </section>
@@ -71,9 +74,14 @@
               @case ('OBSERVADO') { Falta información. Responde la observación en el seguimiento. }
               @case ('PROCEDE') { Tu solicitud fue aprobada. Revisa las indicaciones del administrador. }
               @case ('NO_PROCEDE') { Tu solicitud no procede. Revisa el motivo en el seguimiento. }
+              @case ('ANULADO') { Anulaste esta solicitud. Ya no admite cambios. }
             }
           </p>
         </section>
+
+        @if (t.sEstado === 'PENDIENTE') {
+          <ut-anulacion-form [ticket]="t" (anulado)="actualizar($event)" />
+        }
       }
 
       <section class="ut-card">

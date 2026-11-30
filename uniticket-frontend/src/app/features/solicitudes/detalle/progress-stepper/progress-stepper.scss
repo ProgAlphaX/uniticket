@@ -57,4 +57,5 @@ li.done .c { background: var(--ut-brand); border-color: var(--ut-brand); color: 
 li.cur .c { border-color: var(--ut-brand); color: var(--ut-brand); box-shadow: 0 0 0 4px #eef0ff; }
 li.cur.OBSERVADO .c { border-color: #9b4ddb; color: #9b4ddb; box-shadow: 0 0 0 4px #f5ecff; }
 li.cur.PROCEDE .c { background: #1f9d57; border-color: #1f9d57; color: #fff; box-shadow: 0 0 0 4px #e4f7ec; }
+li.cur.ANULADO .c { background: #62688a; border-color: #62688a; color: #fff; box-shadow: 0 0 0 4px #eceef6; }
 li.cur.NO_PROCEDE .c { background: #e5484d; border-color: #e5484d; color: #fff; box-shadow: 0 0 0 4px #fdeceb; }

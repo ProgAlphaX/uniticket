@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
-export type TonoStat = 'PENDIENTE' | 'EN_PROCESO' | 'OBSERVADO' | 'PROCEDE' | 'NO_PROCEDE' | 'USUARIOS';
+export type TonoStat = 'PENDIENTE' | 'EN_PROCESO' | 'OBSERVADO' | 'PROCEDE' | 'NO_PROCEDE' | 'ANULADO' | 'USUARIOS';
 
 @Component({
   selector: 'ut-stat-card',

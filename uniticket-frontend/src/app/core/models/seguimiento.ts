@@ -1,4 +1,4 @@
-export type AccionSeguimiento = 'REGISTRO' | 'EN_PROCESO' | 'OBSERVADO' | 'RESPUESTA' | 'PROCEDE' | 'NO_PROCEDE';
+export type AccionSeguimiento = 'REGISTRO' | 'EN_PROCESO' | 'OBSERVADO' | 'RESPUESTA' | 'PROCEDE' | 'NO_PROCEDE' | 'APELACION' | 'ANULACION';
 
 export interface Seguimiento {
   nId_Seguimiento: number;

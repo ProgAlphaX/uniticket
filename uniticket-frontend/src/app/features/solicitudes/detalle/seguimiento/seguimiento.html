@@ -19,10 +19,11 @@
           <div class="bub">
             <div class="who">
               <b>{{ quien(e) }}</b>
-              @if (e.sAccion === 'RESPUESTA') {
-                <span>respondió la observación</span>
-              } @else {
-                <ut-status-pill [estado]="estadoDe(e)" />
+              @switch (e.sAccion) {
+                @case ('RESPUESTA') { <span>respondió la observación</span> }
+                @case ('APELACION') { <span>apeló la decisión</span> }
+                @case ('ANULACION') { <span>anuló la solicitud</span> }
+                @default { <ut-status-pill [estado]="estadoDe(e)" /> }
               }
               <span>· {{ e.dFecha | date: 'dd MMM, HH:mm' }}</span>
             </div>

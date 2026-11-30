@@ -83,7 +83,7 @@
 
 .contadores {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
 
   a {
@@ -94,7 +94,7 @@
 }
 
 .contadores--admin {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
 .paneles {
@@ -191,6 +191,12 @@
     font-size: 12.5px;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 1439.98px) {
+  .contadores--admin {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

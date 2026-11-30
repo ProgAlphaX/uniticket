@@ -1,4 +1,4 @@
-export type TipoNotificacion = 'NUEVO' | 'RESPUESTA' | 'EN_PROCESO' | 'OBSERVADO' | 'PROCEDE' | 'NO_PROCEDE';
+export type TipoNotificacion = 'NUEVO' | 'RESPUESTA' | 'EN_PROCESO' | 'OBSERVADO' | 'PROCEDE' | 'NO_PROCEDE' | 'APELACION' | 'ANULACION';
 
 export interface Notificacion {
   nId_Notificacion: number;

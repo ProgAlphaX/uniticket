@@ -5,7 +5,7 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
 import { catchError, of, switchMap, tap } from 'rxjs';
 
-import { TIPO_ICONO, TIPOS } from '../../../../core/config/catalogos';
+import { DIAS_APELACION, TIPO_ICONO, TIPOS } from '../../../../core/config/catalogos';
 import { TicketDetalle } from '../../../../core/models/ticket';
 import { Usuario } from '../../../../core/models/usuario';
 import { AuthService } from '../../../../core/services/auth.service';
@@ -14,6 +14,8 @@ import { StatusPill } from '../../../../shared/ui/status-pill/status-pill';
 import { UsuarioService } from '../../../usuarios/data/usuario.service';
 import { TicketService } from '../../data/ticket.service';
 import { AccionesPanel } from '../acciones-panel/acciones-panel';
+import { AnulacionForm } from '../anulacion-form/anulacion-form';
+import { ApelacionForm } from '../apelacion-form/apelacion-form';
 import { diasEntre } from '../fechas';
 import { ProgressStepper } from '../progress-stepper/progress-stepper';
 import { RespuestaForm } from '../respuesta-form/respuesta-form';
@@ -26,7 +28,7 @@ interface ErrorCarga {
 
 @Component({
   selector: 'ut-detalle-page',
-  imports: [DatePipe, MatIconModule, StatusPill, Avatar, ProgressStepper, Seguimiento, AccionesPanel, RespuestaForm],
+  imports: [DatePipe, MatIconModule, StatusPill, Avatar, ProgressStepper, Seguimiento, AccionesPanel, RespuestaForm, ApelacionForm, AnulacionForm],
   templateUrl: './detalle-page.html',
   styleUrl: './detalle-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -60,7 +62,16 @@ export class DetallePage {
 
   protected readonly cerrada = computed(() => {
     const estado = this.ticket()?.sEstado;
-    return estado === 'PROCEDE' || estado === 'NO_PROCEDE';
+    return estado === 'PROCEDE' || estado === 'NO_PROCEDE' || estado === 'ANULADO';
+  });
+
+  protected readonly puedeApelar = computed(() => {
+    const t = this.ticket();
+    return (
+      t?.sEstado === 'NO_PROCEDE' &&
+      !t.seguimiento.some(s => s.sAccion === 'APELACION') &&
+      diasEntre(t.dFecha_Actualizacion, new Date()) < DIAS_APELACION
+    );
   });
 
   protected readonly dias = computed(() => {

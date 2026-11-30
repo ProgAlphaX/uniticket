@@ -43,7 +43,9 @@
 .ev.OBSERVADO .bub { background: #f5ecff; border-color: #d8b6f6; }
 .ev.PROCEDE .bub { background: #e4f7ec; border-color: #a5dfbf; }
 .ev.NO_PROCEDE .bub { background: #fdeceb; border-color: #f4b4ae; }
-.ev.RESPUESTA .bub { background: #eaf0ff; border-color: #b7c7ff; }
+.ev.RESPUESTA .bub,
+.ev.APELACION .bub { background: #eaf0ff; border-color: #b7c7ff; }
+.ev.ANULACION .bub { background: #eceef6; border-color: #d3d7e6; }
 
 .ev.sys {
   align-items: center;

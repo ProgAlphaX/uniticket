@@ -1,0 +1,19 @@
+<section class="ut-card">
+  <header><h3>Anular solicitud</h3></header>
+  <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    <p>Si ya no necesitas este trámite, puedes anularlo mientras nadie lo atienda.</p>
+    <mat-form-field appearance="outline">
+      <mat-label>Motivo de la anulación</mat-label>
+      <textarea matInput formControlName="sComentario" rows="3" maxlength="1000"></textarea>
+      @if (form.controls.sComentario.hasError('required')) {
+        <mat-error>Este campo es obligatorio</mat-error>
+      } @else if (form.controls.sComentario.hasError('minlength')) {
+        <mat-error>Escribe al menos 10 caracteres</mat-error>
+      }
+    </mat-form-field>
+    <button matButton="outlined" type="submit" [disabled]="enviando()">
+      <mat-icon fontSet="material-symbols-rounded">block</mat-icon>
+      {{ enviando() ? 'Anulando…' : 'Anular solicitud' }}
+    </button>
+  </form>
+</section>

@@ -18,6 +18,7 @@
 :host(.pill--PROCEDE),
 :host(.pill--ACTIVO) { background: #e4f7ec; color: #13714a; border-color: #a5dfbf; }
 :host(.pill--NO_PROCEDE) { background: #fdeceb; color: #b3261e; border-color: #f4b4ae; }
+:host(.pill--ANULADO),
 :host(.pill--INACTIVO) { background: #eceef6; color: #62688a; border-color: #e2e5f0; }
 :host(.pill--ACTIVO),
 :host(.pill--INACTIVO) { min-width: 84px; }

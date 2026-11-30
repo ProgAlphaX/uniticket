@@ -23,6 +23,12 @@ export class ProgressStepper {
 
   protected readonly pasos = computed<Paso[]>(() => {
     const t = this.ticket();
+    if (t.sEstado === 'ANULADO') {
+      return [
+        { etiqueta: 'Registrada', clase: 'done' },
+        { etiqueta: 'Anulada', clase: 'cur' },
+      ];
+    }
     const final = t.sEstado === 'PROCEDE' || t.sEstado === 'NO_PROCEDE';
     const fueObservada = t.seguimiento.some(s => s.sAccion === 'OBSERVADO');
 

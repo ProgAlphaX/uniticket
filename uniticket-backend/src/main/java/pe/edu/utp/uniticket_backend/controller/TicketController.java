@@ -74,4 +74,22 @@ public class TicketController {
             Authentication authentication) {
         return ResponseEntity.ok(ticketService.responderObservacion(id, datos, authentication.getName()));
     }
+
+    /* 6° Rest: El estudiante apela una solicitud que no procedió */
+    @PostMapping("/{id}/apelacion")
+    public ResponseEntity<TicketDetalleDTO> apelar(
+            @PathVariable("id") Long id,
+            @Valid @RequestBody ComentarioDTO datos,
+            Authentication authentication) {
+        return ResponseEntity.ok(ticketService.apelar(id, datos, authentication.getName()));
+    }
+
+    /* 7° Rest: El estudiante anula una solicitud pendiente */
+    @PutMapping("/{id}/anulacion")
+    public ResponseEntity<TicketDetalleDTO> anular(
+            @PathVariable("id") Long id,
+            @Valid @RequestBody ComentarioDTO datos,
+            Authentication authentication) {
+        return ResponseEntity.ok(ticketService.anular(id, datos, authentication.getName()));
+    }
 }

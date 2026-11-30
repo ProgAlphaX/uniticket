@@ -37,7 +37,7 @@
         </button>
       }
       @default {
-        <p>Solicitud cerrada como <b>{{ ESTADOS[ticket().sEstado] }}</b>. Ya no admite cambios.</p>
+        <p>Solicitud cerrada como <b>{{ ESTADOS[ticket().sEstado] }}</b>.@if (ticket().sEstado !== 'NO_PROCEDE') { Ya no admite cambios.}</p>
       }
     }
   </div>

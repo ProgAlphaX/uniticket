@@ -28,15 +28,20 @@ import pe.edu.utp.uniticket_backend.repository.UsuarioRepository;
 public class TicketService {
 
     public static final int MAX_OBSERVACIONES = 2;
+    public static final int DIAS_APELACION = 5;
 
     private static final String PENDIENTE = "PENDIENTE";
     private static final String EN_PROCESO = "EN_PROCESO";
     private static final String OBSERVADO = "OBSERVADO";
     private static final String PROCEDE = "PROCEDE";
     private static final String NO_PROCEDE = "NO_PROCEDE";
+    private static final String ANULADO = "ANULADO";
+    private static final String APELACION = "APELACION";
+    private static final String ANULACION = "ANULACION";
     private static final String ROL_ADMIN = "ADMIN";
 
-    private static final List<String> ESTADOS_VALIDOS = List.of(PENDIENTE, EN_PROCESO, OBSERVADO, PROCEDE, NO_PROCEDE);
+    private static final List<String> ESTADOS_VALIDOS = List.of(PENDIENTE, EN_PROCESO, OBSERVADO, PROCEDE, NO_PROCEDE,
+            ANULADO);
     private static final List<String> TIPOS_VALIDOS = List.of("CERTIFICADO", "CITA_TUTOR", "PENSION", "DOCUMENTOS");
 
     private static final Map<String, Set<String>> TRANSICIONES = Map.of(
@@ -155,6 +160,53 @@ public class TicketService {
         notificacionService.notificarAdmins(ticket, "RESPUESTA",
                 nombreCorto(estudiante) + " respondió la observación de " + ticket.getSNum_Ticket());
         return mapearADetalleDTO(ticket);
+    }
+
+    @Transactional
+    public TicketDetalleDTO apelar(Long id, ComentarioDTO datos, String emailSolicitante) {
+        Usuario estudiante = buscarUsuarioPorEmail(emailSolicitante);
+        Ticket ticket = buscarTicketVisible(id, estudiante);
+        if (!NO_PROCEDE.equals(ticket.getSEstado()) || !ticket.getNId_Usuario().equals(estudiante.getNId_Usuario())) {
+            throw new IllegalArgumentException("Solo puedes apelar una solicitud tuya que no procedió");
+        }
+        if (fueApelada(ticket)) {
+            throw new IllegalArgumentException("La solicitud ya fue apelada una vez");
+        }
+        if (ticket.getDFecha_Actualizacion().plusDays(DIAS_APELACION).isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("El plazo de " + DIAS_APELACION + " días para apelar ya venció");
+        }
+
+        ticket.setSEstado(EN_PROCESO);
+        ticket.setDFecha_Actualizacion(LocalDateTime.now());
+        ticketRepository.save(ticket);
+        seguimientoRepository.save(new Seguimiento(ticket, estudiante, APELACION, datos.sComentario().trim()));
+
+        notificacionService.notificarAdmins(ticket, APELACION,
+                nombreCorto(estudiante) + " apeló la solicitud " + ticket.getSNum_Ticket());
+        return mapearADetalleDTO(ticket);
+    }
+
+    @Transactional
+    public TicketDetalleDTO anular(Long id, ComentarioDTO datos, String emailSolicitante) {
+        Usuario estudiante = buscarUsuarioPorEmail(emailSolicitante);
+        Ticket ticket = buscarTicketVisible(id, estudiante);
+        if (!PENDIENTE.equals(ticket.getSEstado()) || !ticket.getNId_Usuario().equals(estudiante.getNId_Usuario())) {
+            throw new IllegalArgumentException("Solo puedes anular una solicitud tuya que esté PENDIENTE");
+        }
+
+        ticket.setSEstado(ANULADO);
+        ticket.setDFecha_Actualizacion(LocalDateTime.now());
+        ticketRepository.save(ticket);
+        seguimientoRepository.save(new Seguimiento(ticket, estudiante, ANULACION, datos.sComentario().trim()));
+
+        notificacionService.notificarAdmins(ticket, ANULACION,
+                nombreCorto(estudiante) + " anuló la solicitud " + ticket.getSNum_Ticket());
+        return mapearADetalleDTO(ticket);
+    }
+
+    private boolean fueApelada(Ticket ticket) {
+        return seguimientoRepository.findByTicket(ticket).stream()
+                .anyMatch(s -> APELACION.equals(s.getSAccion()));
     }
 
     private long contarObservaciones(Ticket ticket) {

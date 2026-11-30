@@ -42,6 +42,8 @@ Cada cambio de estado le llega al estudiante como notificación.
 | Atender una solicitud (pasa a *En proceso*) | — | ✅ |
 | Observar con un comentario (máximo 2 veces) | — | ✅ |
 | Responder una observación | ✅ | — |
+| Anular una solicitud pendiente | ✅ | — |
+| Apelar un *No procede* (una vez, en 5 días) | ✅ | — |
 | Decidir: *Procede* / *No procede* | — | ✅ |
 | Notificaciones en el panel lateral | Cambios de estado | Solicitudes nuevas y respuestas |
 | Indicadores y gráfico por categoría | Los suyos | Globales |
@@ -63,11 +65,14 @@ stateDiagram-v2
     EN_PROCESO --> PROCEDE: admin · Procede
     EN_PROCESO --> NO_PROCEDE: admin · No procede
     OBSERVADO --> NO_PROCEDE: admin · sin respuesta
+    PENDIENTE --> ANULADO: estudiante · Anula
+    NO_PROCEDE --> EN_PROCESO: estudiante · Apela
+    ANULADO --> [*]
     PROCEDE --> [*]
     NO_PROCEDE --> [*]
 ```
 
-- Solo el administrador cambia el estado. El estudiante únicamente responde observaciones.
+- El administrador atiende, observa y decide. El estudiante responde observaciones, anula solicitudes pendientes y apela rechazos.
 - *Observar*, *Procede* y *No procede* exigen un comentario, que queda en el **seguimiento** de la solicitud.
 - Cada transición genera una **notificación**.
 
@@ -184,6 +189,8 @@ Base: `http://localhost:8080/api` · Todas las rutas, salvo el login, requieren 
 | `GET` | `/tickets/{id}` | Detalle con su seguimiento |
 | `PUT` | `/tickets/{id}/estado` | Atender, observar, procede o no procede |
 | `POST` | `/tickets/{id}/comentarios` | El estudiante responde una observación |
+| `POST` | `/tickets/{id}/apelacion` | El estudiante apela un *No procede* |
+| `PUT` | `/tickets/{id}/anulacion` | El estudiante anula una solicitud pendiente |
 | `GET` | `/notificaciones` | Notificaciones del usuario autenticado |
 | `PUT` | `/notificaciones/{id}/leida` | Marca una notificación como leída |
 | `PUT` | `/notificaciones/leidas` | Marca todas como leídas |

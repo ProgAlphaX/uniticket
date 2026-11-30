@@ -37,4 +37,12 @@ export class TicketService {
   responder(id: number, comentario: Comentario): Observable<TicketDetalle> {
     return this.http.post<TicketDetalle>(`${this.url}/${id}/comentarios`, comentario);
   }
+
+  apelar(id: number, motivo: Comentario): Observable<TicketDetalle> {
+    return this.http.post<TicketDetalle>(`${this.url}/${id}/apelacion`, motivo);
+  }
+
+  anular(id: number, motivo: Comentario): Observable<TicketDetalle> {
+    return this.http.put<TicketDetalle>(`${this.url}/${id}/anulacion`, motivo);
+  }
 }

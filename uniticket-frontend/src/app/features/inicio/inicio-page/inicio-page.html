@@ -4,9 +4,9 @@
     <p>
       {{ hoy | date: "EEEE d 'de' MMMM" }} ·
       @if (esAdmin()) {
-        {{ conteo().PENDIENTE }} solicitudes esperan atención
+        {{ conteo().PENDIENTE }} {{ conteo().PENDIENTE === 1 ? 'solicitud espera' : 'solicitudes esperan' }} atención
       } @else {
-        tienes {{ abiertas() }} solicitudes abiertas
+        tienes {{ abiertas() }} {{ abiertas() === 1 ? 'solicitud abierta' : 'solicitudes abiertas' }}
       }
     </p>
   </div>
@@ -78,7 +78,7 @@
       <section class="ut-card panel">
         <header>
           <h3>En proceso</h3>
-          <small>{{ conteo().EN_PROCESO + conteo().OBSERVADO }} abiertas</small>
+          <small>{{ conteo().EN_PROCESO + conteo().OBSERVADO }} {{ conteo().EN_PROCESO + conteo().OBSERVADO === 1 ? 'abierta' : 'abiertas' }}</small>
         </header>
         <ng-container *ngTemplateOutlet="lista; context: { $implicit: enCurso(), vacio: 'Atiende una solicitud pendiente para empezar.' }" />
       </section>

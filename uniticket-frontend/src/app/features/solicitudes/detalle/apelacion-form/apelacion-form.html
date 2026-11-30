@@ -1,0 +1,34 @@
+<form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+  <div class="alert obs" role="status">
+    <mat-icon fontSet="material-symbols-rounded">gavel</mat-icon>
+    <span>
+      <b>¿No estás de acuerdo con la decisión?</b>
+      Puedes apelar una sola vez, dentro de los {{ DIAS }} días posteriores.
+    </span>
+  </div>
+
+  @if (error(); as msg) {
+    <div class="alert" role="alert">
+      <mat-icon fontSet="material-symbols-rounded">error</mat-icon>
+      <span><b>No se pudo enviar</b>{{ msg }}</span>
+    </div>
+  }
+
+  <mat-form-field appearance="outline">
+    <mat-label>Motivo de la apelación</mat-label>
+    <textarea matInput formControlName="sComentario" rows="3" maxlength="1000"></textarea>
+    <mat-hint align="end">{{ form.controls.sComentario.value.length }}/1000</mat-hint>
+    @if (form.controls.sComentario.hasError('required')) {
+      <mat-error>Este campo es obligatorio</mat-error>
+    } @else if (form.controls.sComentario.hasError('minlength')) {
+      <mat-error>Escribe al menos 10 caracteres</mat-error>
+    }
+  </mat-form-field>
+
+  <div class="foot">
+    <button matButton="filled" type="submit" [disabled]="enviando()">
+      <mat-icon fontSet="material-symbols-rounded">gavel</mat-icon>
+      {{ enviando() ? 'Enviando…' : 'Apelar decisión' }}
+    </button>
+  </div>
+</form>

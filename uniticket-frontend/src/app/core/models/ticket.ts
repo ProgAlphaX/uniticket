@@ -24,7 +24,7 @@ export interface TicketCreate {
 }
 
 export interface TicketEstado {
-  sEstado: Exclude<EstadoTicket, 'PENDIENTE'>;
+  sEstado: Exclude<EstadoTicket, 'PENDIENTE' | 'ANULADO'>;
   sComentario: string | null;
 }
 

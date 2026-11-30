@@ -1,9 +1,10 @@
 export type TipoTicket = 'CERTIFICADO' | 'CITA_TUTOR' | 'PENSION' | 'DOCUMENTOS';
-export type EstadoTicket = 'PENDIENTE' | 'EN_PROCESO' | 'OBSERVADO' | 'PROCEDE' | 'NO_PROCEDE';
+export type EstadoTicket = 'PENDIENTE' | 'EN_PROCESO' | 'OBSERVADO' | 'PROCEDE' | 'NO_PROCEDE' | 'ANULADO';
 export type EstadoUsuario = 'ACTIVO' | 'INACTIVO';
 export type RolUsuario = 'ADMIN' | 'ESTANDAR';
 
 export const MAX_OBSERVACIONES = 2;
+export const DIAS_APELACION = 5;
 
 export const TIPOS: Record<TipoTicket, string> = {
   CERTIFICADO: 'Certificado de estudios',
@@ -32,6 +33,7 @@ export const ESTADO_ICONO: Record<EstadoTicket, string> = {
   OBSERVADO: 'flag',
   PROCEDE: 'check_circle',
   NO_PROCEDE: 'cancel',
+  ANULADO: 'block',
 };
 
 export const ESTADO_COLOR: Record<EstadoTicket, string> = {
@@ -40,6 +42,7 @@ export const ESTADO_COLOR: Record<EstadoTicket, string> = {
   OBSERVADO: '#9B4DDB',
   PROCEDE: '#1F9D57',
   NO_PROCEDE: '#E5484D',
+  ANULADO: '#62688A',
 };
 
 export const TIPO_COLOR: Record<TipoTicket, string> = {
@@ -55,6 +58,7 @@ export const ESTADOS_PLURAL: Record<EstadoTicket, string> = {
   OBSERVADO: 'Observadas',
   PROCEDE: 'Procede',
   NO_PROCEDE: 'No procede',
+  ANULADO: 'Anuladas',
 };
 
 export const ESTADOS: Record<EstadoTicket, string> = {
@@ -63,6 +67,7 @@ export const ESTADOS: Record<EstadoTicket, string> = {
   OBSERVADO: 'Observado',
   PROCEDE: 'Procede',
   NO_PROCEDE: 'No procede',
+  ANULADO: 'Anulado',
 };
 
 export const ESTADOS_USUARIO: Record<EstadoUsuario, string> = {

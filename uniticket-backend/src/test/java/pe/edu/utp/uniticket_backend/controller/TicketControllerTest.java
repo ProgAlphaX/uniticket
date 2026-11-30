@@ -421,6 +421,83 @@ class TicketControllerTest {
         assertFalse(lista.getResponse().getContentAsString().contains("\"nId_Ticket\":" + idTicket + ","));
     }
 
+    private MvcResult apelarComo(RequestPostProcessor quien, String idTicket) throws Exception {
+        return enviar(MockMvcRequestBuilders.post(new URI("/api/tickets/" + idTicket + "/apelacion")).with(quien),
+                "{\"sComentario\": \"Adjunto un nuevo sustento\"}");
+    }
+
+    private MvcResult anularComo(RequestPostProcessor quien, String idTicket) throws Exception {
+        return enviar(MockMvcRequestBuilders.put(new URI("/api/tickets/" + idTicket + "/anulacion")).with(quien),
+                "{\"sComentario\": \"Ya no necesito el tramite\"}");
+    }
+
+    private String crearTicketRechazado() throws Exception {
+        crearUsuarioDePrueba("ESTANDAR");
+        crearUsuarioDePrueba("ADMIN");
+        String idTicket = crearTicketDelEstudiante();
+        cambiarEstado(idTicket, "EN_PROCESO", null);
+        cambiarEstado(idTicket, "NO_PROCEDE", "No cumple los requisitos");
+        return idTicket;
+    }
+
+    /* 22° Test: Apelar una solicitud que no procedió la devuelve a EN_PROCESO */
+    @Test
+    void testApelarSolicitudRechazada() throws Exception {
+        System.out.println("Ejecutando testApelarSolicitudRechazada");
+        String idTicket = crearTicketRechazado();
+        MvcResult result = apelarComo(estudiante(), idTicket);
+        assertEquals(HttpStatus.OK.value(), result.getResponse().getStatus());
+        assertEquals("EN_PROCESO", estadoDe(result));
+        assertTrue(result.getResponse().getContentAsString().contains("APELACION"));
+    }
+
+    /* 23° Test: Solo se puede apelar una vez */
+    @Test
+    void testApelarDosVeces() throws Exception {
+        System.out.println("Ejecutando testApelarDosVeces");
+        String idTicket = crearTicketRechazado();
+        apelarComo(estudiante(), idTicket);
+        cambiarEstado(idTicket, "NO_PROCEDE", "Se mantiene la decision");
+        MvcResult result = apelarComo(estudiante(), idTicket);
+        assertEquals(HttpStatus.BAD_REQUEST.value(), result.getResponse().getStatus());
+        assertTrue(result.getResponse().getContentAsString().contains("ya fue apelada"));
+    }
+
+    /* 24° Test: Otro usuario no puede apelar */
+    @Test
+    void testApelarSolicitudDeOtroUsuario() throws Exception {
+        System.out.println("Ejecutando testApelarSolicitudDeOtroUsuario");
+        String idTicket = crearTicketRechazado();
+        MvcResult result = apelarComo(admin(), idTicket);
+        assertEquals(HttpStatus.BAD_REQUEST.value(), result.getResponse().getStatus());
+    }
+
+    /* 25° Test: Anular una solicitud pendiente */
+    @Test
+    void testAnularSolicitudPendiente() throws Exception {
+        System.out.println("Ejecutando testAnularSolicitudPendiente");
+        crearUsuarioDePrueba("ESTANDAR");
+        crearUsuarioDePrueba("ADMIN");
+        String idTicket = crearTicketDelEstudiante();
+        MvcResult result = anularComo(estudiante(), idTicket);
+        assertEquals(HttpStatus.OK.value(), result.getResponse().getStatus());
+        assertEquals("ANULADO", estadoDe(result));
+        MvcResult atender = cambiarEstado(idTicket, "EN_PROCESO", null);
+        assertEquals(HttpStatus.BAD_REQUEST.value(), atender.getResponse().getStatus());
+    }
+
+    /* 26° Test: No se puede anular una solicitud que ya se está atendiendo */
+    @Test
+    void testAnularSolicitudEnProceso() throws Exception {
+        System.out.println("Ejecutando testAnularSolicitudEnProceso");
+        crearUsuarioDePrueba("ESTANDAR");
+        crearUsuarioDePrueba("ADMIN");
+        String idTicket = crearTicketDelEstudiante();
+        cambiarEstado(idTicket, "EN_PROCESO", null);
+        MvcResult result = anularComo(estudiante(), idTicket);
+        assertEquals(HttpStatus.BAD_REQUEST.value(), result.getResponse().getStatus());
+    }
+
     /* 21° Test: Sin token no se accede a los tickets */
     @Test
     @WithAnonymousUser

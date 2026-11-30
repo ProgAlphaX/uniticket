@@ -16,6 +16,8 @@ type Filtro = 'TODAS' | 'NO_LEIDAS';
 const APARIENCIA: Record<TipoNotificacion, { icono: string; color: string }> = {
   NUEVO: { icono: 'add_circle', color: '#3B4FD8' },
   RESPUESTA: { icono: 'chat', color: '#3B4FD8' },
+  APELACION: { icono: 'gavel', color: '#3B4FD8' },
+  ANULACION: { icono: ESTADO_ICONO.ANULADO, color: ESTADO_COLOR.ANULADO },
   EN_PROCESO: { icono: ESTADO_ICONO.EN_PROCESO, color: ESTADO_COLOR.EN_PROCESO },
   OBSERVADO: { icono: ESTADO_ICONO.OBSERVADO, color: ESTADO_COLOR.OBSERVADO },
   PROCEDE: { icono: ESTADO_ICONO.PROCEDE, color: ESTADO_COLOR.PROCEDE },
